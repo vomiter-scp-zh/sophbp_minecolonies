@@ -5,13 +5,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.minecolonies.api.colony.ICitizenDataView;
 import com.minecolonies.api.colony.IColonyView;
 import com.minecolonies.api.colony.requestsystem.request.IRequest;
-import com.minecolonies.api.colony.requestsystem.request.RequestState;
 import com.minecolonies.api.colony.requestsystem.requestable.IDeliverable;
 import com.minecolonies.api.colony.requestsystem.requestable.IRequestable;
 import com.minecolonies.api.util.InventoryUtils;
 import com.minecolonies.core.client.gui.AbstractWindowSkeleton;
 import com.minecolonies.core.client.gui.modules.RequestTreeWindowModule;
-import com.minecolonies.core.network.messages.server.colony.UpdateRequestStateMessage;
 import com.vomiter.sophbp_minecolonies.ModNetwork;
 import com.vomiter.sophbp_minecolonies.util.BPTransferRecord;
 import com.vomiter.sophbp_minecolonies.util.SophisticatedUtil;
@@ -62,7 +60,6 @@ public abstract class CitizenRequestTreeMixin  extends RequestTreeWindowModule {
         InvWrapper var10000 = new InvWrapper(this.inventory);
         int amountRequested = deliverable.getCount();
         int amountInInv = InventoryUtils.getItemCountInItemHandler(var10000, deliverable::matches);
-        int requestForBPTotal = amountRequested - amountInInv;
         final int[] requestForBP = {amountRequested - amountInInv};
         if (requestForBP[0] <= 0) return;
         var entries = new ArrayList<BPTransferRecord>();
@@ -92,12 +89,10 @@ public abstract class CitizenRequestTreeMixin  extends RequestTreeWindowModule {
                 citizenDataView.getId(),
                 uuids,
                 slot,
-                amountToSend
+                amountToSend,
+                request.getId()
         );
         PacketDistributor.sendToServer(packet);
-        var itemStack = request.getDisplayStacks().stream().findFirst().orElse(ItemStack.EMPTY);
-        var updatePacket = new UpdateRequestStateMessage(colony, request.getId(), RequestState.OVERRULED, itemStack.copyWithCount( requestForBPTotal - requestForBP[0]));
-        updatePacket.sendToServer();
     }
 
 
