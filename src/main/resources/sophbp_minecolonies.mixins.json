@@ -4,11 +4,13 @@
   "package": "com.vomiter.sophbp_minecolonies.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "CitizenRequestTreeMixin"
+    "CitizenRequestTreeMixin",
+    "WindowBuilderResModuleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
+    "TransferItemsRequestMessageMixin"
   ]
 }

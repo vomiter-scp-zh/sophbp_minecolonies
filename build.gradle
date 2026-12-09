@@ -38,7 +38,7 @@ dependencies {
     implementation "curse.maven:sophisticated-core-618298:${core_file}"
     implementation "curse.maven:structurize-298744:9556249"
     implementation "curse.maven:blockui-522992:9137005"
-    runtimeOnly "curse.maven:domum-ornamentum-527361:7789217"
+    implementation "curse.maven:domum-ornamentum-527361:7789217"
     runtimeOnly "curse.maven:multi-piston-303278:7097877"
 }
 
